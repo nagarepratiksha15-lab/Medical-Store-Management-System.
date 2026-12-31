@@ -1,0 +1,105 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+:root {
+  /* ===== Brand Colors (soft & neutral) ===== */
+  --primary-dark: #f5f5f6;
+  --primary: #cfd9e6;
+  --secondary: #9fb3c8;
+  --accent: #4f93c4;
+  --accent-light: #7bb6e6;
+
+  /* ===== Backgrounds ===== */
+  --bg-main: #ffffff; /* pure white */
+  --bg-soft: #f7f9fc; /* very light grey */
+  --surface: #ffffff;
+  --surface-alt: #fafcff;
+
+  /* ===== Text ===== */
+  --text-dark: #1f2933; /* near-black, easy on eyes */
+  --text-muted: #6b7f95;
+  --text-light: #ffffff;
+
+  /* ===== Status ===== */
+  --danger: #e5533d;
+  --success: #2f8f5b;
+  --warning: #f4b740;
+  --info: #4f93c4;
+
+  /* ===== UI ===== */
+  --border-color: #e6ebf1;
+  --divider: #f0f3f7;
+  --shadow-sm: 0 4px 4px rgba(180, 185, 190, 0.25);
+  --shadow-md: 0 3px 8px rgba(160, 165, 170, 0.25);
+
+  /* ===== Gradients ===== */
+  --gradient-main: linear-gradient(135deg, #e9eef5, #ffffff);
+  --gradient-accent: linear-gradient(135deg, #4f93c4, #7bb6e6);
+}
+
+.dark-theme {
+  /* ===== Backgrounds ===== */
+  --bg-main: #0b1220;
+  --bg-soft: #111a2c;
+  --surface: #151f33;
+  --surface-alt: #1b2742;
+
+  /* ===== Text ===== */
+  --text-dark: #f4f7fb; /* ✅ WHITE TEXT IN DARK MODE */
+  --text-muted: #b7c4d6;
+
+  /* ===== UI ===== */
+  --border-color: #233252;
+  --divider: #1e2a44;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.6);
+
+  /* ===== Gradients ===== */
+  --gradient-main: linear-gradient(135deg, #0b2545, #133b73);
+  --gradient-accent: linear-gradient(135deg, #1aa0b0, #4fc3d0);
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  .print-area,
+  .print-area * {
+    visibility: visible !important;
+  }
+
+  /* Center the invoice on the page */
+  .print-area {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
+
+@page {
+  size: 80mm auto;
+  margin: 0;
+}

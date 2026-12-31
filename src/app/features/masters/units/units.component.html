@@ -1,0 +1,100 @@
+
+<div class="unit-container">
+  <div class="page-header">
+    <div>
+      <h2>Units Management</h2>
+      <p>Manage medicine measurement units.</p>
+    </div>
+
+    <span class="total-badge">Total: {{ units.length }}</span>
+  </div>
+
+  <div class="unit-form">
+    <h3>{{ editingId !== null ? 'Edit Unit' : 'Add New Unit' }}</h3>
+
+    <form (ngSubmit)="saveUnit()">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Unit Name *</label>
+          <input
+            type="text"
+            name="unitName"
+            [(ngModel)]="unitName"
+            placeholder="Example: Tablet"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Short Name *</label>
+          <input
+            type="text"
+            name="shortName"
+            [(ngModel)]="shortName"
+            placeholder="Example: Tab"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">
+          {{ editingId !== null ? 'Update Unit' : 'Add Unit' }}
+        </button>
+
+        <button type="button" class="btn-secondary" (click)="resetForm()">
+          Clear
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="unit-table-card">
+    <h3>Units List</h3>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Sr. No.</th>
+            <th>Unit Name</th>
+            <th>Short Name</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let unit of units; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td class="unit-name">{{ unit.name }}</td>
+            <td>{{ unit.shortName }}</td>
+            <td class="actions">
+              <button
+                type="button"
+                class="btn-edit"
+                (click)="editUnit(unit)"
+              >
+                Edit
+              </button>
+
+              <button
+                type="button"
+                class="btn-delete"
+                (click)="deleteUnit(unit.id)"
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="units.length === 0">
+            <td colspan="4" class="empty-message">
+              No units added yet.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+

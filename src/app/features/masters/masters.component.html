@@ -1,0 +1,52 @@
+<div class="masters-container">
+
+  <div class="page-header">
+    <div>
+      <h2>Masters Management</h2>
+      <p>Manage categories, companies, suppliers and units.</p>
+    </div>
+  </div>
+
+  <div class="masters-grid">
+
+    <div class="master-card">
+      <div class="icon-box category-icon">📂</div>
+      <h3>Categories</h3>
+      <p>Manage medicine categories and types.</p>
+      <button routerLink="/app/masters/categories">
+        Manage Categories →
+      </button>
+    </div>
+
+    <div class="master-card">
+      <div class="icon-box company-icon">🏢</div>
+      <h3>Companies</h3>
+      <p>Manage pharmaceutical companies.</p>
+      <button routerLink="/app/masters/companies">
+        Manage Companies →
+      </button>
+    </div>
+
+    <div class="master-card">
+      <div class="icon-box supplier-icon">🚚</div>
+      <h3>Suppliers</h3>
+      <p>Manage supplier details and information.</p>
+      <button routerLink="/app/masters/suppliers">
+        Manage Suppliers →
+      </button>
+    </div>
+
+    <div class="master-card">
+      <div class="icon-box unit-icon">💊</div>
+      <h3>Units</h3>
+      <p>Manage medicine units like tablet, strip and bottle.</p>
+      <button routerLink="/app/masters/units">
+        Manage Units →
+      </button>
+    </div>
+
+  </div>
+
+  <router-outlet></router-outlet>
+
+</div>

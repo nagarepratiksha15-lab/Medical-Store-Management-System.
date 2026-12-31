@@ -1,0 +1,100 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap");
+
+@page {
+  size: 58mm auto;
+  margin: 0;
+}
+
+.invoice {
+  width: 54mm; /* Slightly less than 58mm to prevent edge clipping */
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  padding: 4px;
+  color: #000;
+  background: #fff;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 8px;
+
+  .store-name {
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+  }
+
+  .small {
+    font-size: 9px;
+  }
+}
+
+.bill-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  margin-bottom: 2px;
+}
+
+.items {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+  margin: 5px 0;
+
+  th {
+    text-align: left;
+    border-bottom: 1px solid #000;
+    padding: 2px 0;
+  }
+
+  td {
+    padding: 3px 0;
+    vertical-align: top;
+  }
+
+  .r {
+    text-align: right;
+  }
+}
+
+.totals {
+  font-size: 10px;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    padding: 1px 0;
+  }
+
+  .grand {
+    font-weight: bold;
+    font-size: 12px;
+    border-top: 1px dashed #000;
+    margin-top: 4px;
+    padding-top: 4px;
+  }
+}
+
+.footer {
+  text-align: center;
+  font-size: 9px;
+  margin-top: 10px;
+  border-top: 1px solid #eee;
+  padding-top: 5px;
+}
+
+.btn-print {
+  color: #ffffff;
+  background-color: #153558 !important;
+  border-radius: 4px;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+}

@@ -1,0 +1,93 @@
+
+<div class="orders-page">
+
+  <div class="page-header">
+    <div>
+      <h1>Online Orders</h1>
+      <p>Manage customer orders from Online Pharmacy</p>
+    </div>
+
+    <button class="refresh-btn" (click)="loadOrders()">
+      ↻ Refresh
+    </button>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <span>Total Orders</span>
+      <h2>{{ totalOrders }}</h2>
+    </div>
+
+    <div class="stat-card">
+      <span>Pending Orders</span>
+      <h2>{{ pendingOrders }}</h2>
+    </div>
+
+    <div class="stat-card">
+      <span>Order Value</span>
+      <h2>{{ totalSales | currency:'INR':'symbol':'1.2-2' }}</h2>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="orders.length === 0">
+    <div>📦</div>
+    <h2>No orders found</h2>
+    <p>Place an order from Online Pharmacy to see it here.</p>
+  </div>
+
+  <div class="orders-list" *ngIf="orders.length > 0">
+
+    <article class="order-card" *ngFor="let order of orders">
+
+      <div class="order-header">
+        <div>
+          <h3>{{ order.orderId }}</h3>
+          <small>{{ order.orderDate | date:'medium' }}</small>
+        </div>
+
+        <span class="status" [ngClass]="order.status.toLowerCase()">
+          {{ order.status }}
+        </span>
+      </div>
+
+      <div class="customer-details">
+        <p><strong>Customer:</strong> {{ order.customerName }}</p>
+        <p><strong>Mobile:</strong> {{ order.mobile }}</p>
+        <p><strong>Address:</strong> {{ order.address }}</p>
+      </div>
+
+      <h4>Ordered Medicines</h4>
+
+      <div class="item-row" *ngFor="let item of order.items">
+        <span>{{ item.name }} × {{ item.quantity }}</span>
+        <strong>
+          {{ item.price * item.quantity | currency:'INR':'symbol':'1.2-2' }}
+        </strong>
+      </div>
+
+      <div class="order-total">
+        <span>Total Amount</span>
+        <strong>{{ order.total | currency:'INR':'symbol':'1.2-2' }}</strong>
+      </div>
+
+      <div class="order-actions">
+        <label for="status-{{ order.orderId }}">Order Status</label>
+
+        <select
+          id="status-{{ order.orderId }}"
+          [value]="order.status"
+          (change)="updateStatus(order, $any($event.target).value)"
+        >
+          <option value="Pending">Pending</option>
+          <option value="Confirmed">Confirmed</option>
+          <option value="Delivered">Delivered</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+      </div>
+
+    </article>
+
+  </div>
+
+</div>
+

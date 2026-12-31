@@ -1,0 +1,98 @@
+<div class="report-box">
+  <div class="d-flex justify-content-end gap-2 mb-2">
+    <button class="btn btn-outline-success btn-sm" (click)="exportExcel()">
+      <i class="bi bi-file-earmark-excel"></i> Excel
+    </button>
+
+    <button class="btn btn-outline-danger btn-sm" (click)="exportPdf()">
+      <i class="bi bi-file-earmark-pdf"></i> PDF
+    </button>
+  </div>
+
+  <div class="row g-2 mb-3">
+    <div class="col">
+      <div class="card soft-red" (click)="view = 'EXPIRED'">
+        <div class="label">Expired</div>
+        <div class="value">{{ expired.length }}</div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card soft-orange" (click)="view = 'NEAR'">
+        <div class="label">Near Expiry</div>
+        <div class="value">{{ nearExpiry.length }}</div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card soft-yellow" (click)="view = 'LOW'">
+        <div class="label">Low Stock</div>
+        <div class="value">{{ lowStock.length }}</div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card soft-blue" (click)="view = 'REORDER'">
+        <div class="label">Reorder</div>
+        <div class="value">{{ reorder.length }}</div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card soft-green" (click)="view = 'ALL'">
+        <div class="label">Healthy</div>
+        <div class="value">{{ healthy.length }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-sm table-report">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Medicine</th>
+          <th>Batch</th>
+          <th>Stock</th>
+          <th>Expiry</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let m of list; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td class="fw-semibold">{{ m.name }}</td>
+          <td>{{ m.batchNo }}</td>
+          <td>{{ m.stock }}</td>
+          <td>{{ m.expiry | date : "dd-MMM-yyyy" }}</td>
+
+          <td>
+            <span *ngIf="isExpired(m)" class="badge bg-danger">Expired</span>
+            <span
+              *ngIf="!isExpired(m) && isNearExpiry(m)"
+              class="badge bg-warning text-dark"
+              >Near</span
+            >
+            <span *ngIf="m.stock <= m.reorderLevel" class="badge bg-primary"
+              >Reorder</span
+            >
+            <span
+              *ngIf="
+                !isExpired(m) && !isNearExpiry(m) && m.stock > m.reorderLevel
+              "
+              class="badge bg-success"
+              >OK</span
+            >
+          </td>
+        </tr>
+
+        <tr *ngIf="!list.length">
+          <td colspan="6" class="text-center text-muted py-3">
+            No records found
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

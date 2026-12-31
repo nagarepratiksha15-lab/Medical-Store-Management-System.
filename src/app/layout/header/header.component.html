@@ -1,0 +1,130 @@
+<!-- <nav class="header-bar">
+  <div class="left">
+    <button class="menu-btn" (click)="toggleSidebar.emit()">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <div class="logo-wrapper">
+      <img
+        src="assets/icons/brandLogo.png"
+        alt="Pharmacy Logo"
+        class="brand-logo"
+      />
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="dropdown">
+      <button class="icon-btn" data-bs-toggle="dropdown">
+        <i class="fa-solid fa-bell"></i>
+        <span *ngIf="unreadCount" class="badge">
+          {{ unreadCount }}
+        </span>
+      </button>
+
+      <ul class="dropdown-menu dropdown-menu-end shadow-sm notification-menu">
+        <li
+          class="dropdown-header d-flex justify-content-between align-items-center"
+        >
+          <span>Notifications</span>
+          <div class="actions">
+            <button class="link-btn" (click)="clearOld()">Clear old</button>
+            <button class="link-btn danger" (click)="clearAll()">
+              Clear all
+            </button>
+          </div>
+        </li>
+
+        <li
+          *ngIf="!notifications.length"
+          class="dropdown-item text-muted text-center"
+        >
+          No alerts
+        </li>
+
+        <li *ngFor="let n of notifications">
+          <button
+            class="dropdown-item notification-row"
+            [class.unread]="!n.read"  
+            [class.high]="n.priority === 'high'"
+            (click)="openNotification(n)"
+          >
+            <div class="msg">{{ n.message }}</div>
+            <div class="time">{{ n.createdAt | date : "hh:mm a" }}</div>
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="dropdown">
+      <button class="profile-btn" data-bs-toggle="dropdown">
+        <i class="fa fa-user-circle user-icon" data-tooltip="Admin"></i>
+      </button>
+
+      <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+        <li><a class="dropdown-item" (click)="logout()">Logout</a></li>
+      </ul>
+    </div>
+  </div>
+</nav> -->
+
+
+<nav class="header-bar">
+  <div class="left-section">
+    <button class="icon-btn menu-toggle" (click)="toggleSidebar.emit()" aria-label="Toggle Sidebar">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <div class="logo-container">
+      <img src="assets/icons/brandLogo.png" alt="Pharmacy Logo" class="brand-logo" />
+    </div>
+  </div>
+
+  <div class="right-section">
+    <div class="dropdown">
+      <button class="icon-btn" data-bs-toggle="dropdown" aria-haspopup="true">
+        <i class="fa-solid fa-bell"></i>
+        <span *ngIf="(unreadCount$ | async) as count" class="badge">
+          {{ count }}
+        </span>
+      </button>
+
+      <ul class="dropdown-menu dropdown-menu-end shadow-sm notification-menu">
+        <li class="dropdown-header d-flex justify-content-between align-items-center">
+          <span class="fw-bold">Notifications</span>
+          <div class="action-links">
+            <button class="btn-link" (click)="clearOld()">Clear old</button>
+            <button class="btn-link text-danger" (click)="clearAll()">Clear all</button>
+          </div>
+        </li>
+
+        <ng-container *ngIf="(notifications$ | async) as notes">
+          <li *ngIf="!notes.length" class="dropdown-item text-muted text-center py-3">
+            No alerts
+          </li>
+
+          <li *ngFor="let n of notes">
+            <button
+              class="dropdown-item notification-row"
+              [class.unread]="!n.read"
+              [class.high-priority]="n.priority === 'high'"
+              (click)="openNotification(n)"
+            >
+              <span class="msg">{{ n.message }}</span>
+              <span class="time">{{ n.createdAt | date : "hh:mm a" }}</span>
+            </button>
+          </li>
+        </ng-container>
+      </ul>
+    </div>
+
+    <div class="dropdown">
+      <button class="profile-trigger" data-bs-toggle="dropdown" title="Admin">
+        <i class="fa fa-user-circle"></i>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+        <li><button class="dropdown-item" (click)="logout()">Logout</button></li>
+      </ul>
+    </div>
+  </div>
+</nav>

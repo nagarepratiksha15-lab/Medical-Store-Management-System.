@@ -1,0 +1,119 @@
+<div class="history-card">
+  <h4 class="text-muted">Invoice History</h4>
+
+  <div class="filters row g-2 mb-3">
+    <div class="filters row g-2 mb-3">
+      <div class="col-md-3">
+        <input
+          class="form-control form-control-sm outline-input"
+          placeholder="Bill No"
+          [(ngModel)]="searchBillNo"
+          title="Search by bill number"
+        />
+      </div>
+ 
+      <div class="col-md-3">
+        <input
+          type="date"
+          class="form-control form-control-sm outline-input"
+          [(ngModel)]="fromDate"
+          title="Select start date"
+        />
+      </div>
+
+      <!-- To Date -->
+      <div class="col-md-3">
+        <input
+          type="date"
+          class="form-control form-control-sm outline-input"
+          [(ngModel)]="toDate"
+          title="Select end date"
+        />
+      </div>
+
+      <!-- Payment Mode -->
+      <div class="col-md-2">
+        <select
+          class="form-select form-select-sm outline-select"
+          [(ngModel)]="paymentMode"
+          title="Filter by payment method"
+        >
+          <option value="">All Payments</option>
+          <option value="CASH">Cash</option>
+          <option value="UPI">UPI</option>
+          <option value="CARD">Card</option>
+        </select>
+      </div>
+      <div class="col-md-1 d-grid">
+        <button class="btn search-btn" (click)="search()">Search</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-sm table-hover align-middle">
+      <thead>
+        <tr>
+          <th>Bill No</th>
+          <th>Date</th>
+          <th>Payment</th>
+          <th class="text-end">Amount</th>
+          <th class="text-center">Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let b of pagedBills; let i = index">
+          {{
+            (currentPage - 1) * pageSize + i + 1
+          }}
+
+          <td>{{ b.date | date : "dd-MMM-yyyy HH:mm" }}</td>
+          <td>
+            <span class="badge bg-secondary">{{ b.paymentMode }}</span>
+          </td>
+          <td class="text-end">₹{{ b.grandTotal | number : "1.2-2" }}</td>
+          <td class="text-center">
+            <button class="btn btn-sm btn-outline-custom" (click)="reprint(b)">
+              Reprint
+            </button>
+          </td>
+        </tr>
+
+        <tr *ngIf="!filtered.length">
+          <td colspan="5" class="text-center text-muted py-3">
+            No bills found
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="d-flex justify-content-end align-items-center gap-2 mt-2">
+    <select
+      class="form-select form-select-sm w-auto outline-select"
+      [ngModel]="pageSize"
+      (ngModelChange)="onPageSizeChange($event)"
+      title="Rows per page"
+    >
+      <option *ngFor="let s of pageSizes" [value]="s">{{ s }}</option>
+    </select>
+    <button
+      class="btn btn-outline-secondary btn-sm"
+      [disabled]="currentPage === 1"
+      (click)="onPageChange(currentPage - 1)"
+    >
+      <i class="bi bi-chevron-left"></i>
+    </button>
+
+    <span class="small text-muted"> Page {{ currentPage }} </span>
+
+    <button
+      class="btn btn-outline-secondary btn-sm"
+      [disabled]="currentPage * pageSize >= filtered.length"
+      (click)="onPageChange(currentPage + 1)"
+    >
+      <i class="bi bi-chevron-right"></i>
+    </button>
+  </div>
+</div>

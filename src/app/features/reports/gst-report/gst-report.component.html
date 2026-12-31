@@ -1,0 +1,98 @@
+<div class="report-box">
+  <div class="d-flex justify-content-end align-items-center gap-2 mb-3">
+    <input
+      type="date"
+      class="form-control form-control-sm outline-input w-auto"
+      [(ngModel)]="fromDate"
+      title="Select start date"
+    />
+
+    <input
+      type="date"
+      class="form-control form-control-sm outline-input w-auto"
+      [(ngModel)]="toDate"
+      title="Select end date"
+    />
+
+    <button
+      class="btn btn-sm apply-button px-3"
+      (click)="applyFilter()"
+      title="Apply date filter"
+    >
+      Apply
+    </button>
+  </div>
+
+  <div class="row g-2 mb-3">
+    <div class="col-md-4">
+      <div class="card soft-blue">
+        <div class="label">Total GST</div>
+        <div class="value">₹{{ totalGst }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card soft-green">
+        <div class="label">Revenue</div>
+        <div class="value">₹{{ totalRevenue }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card soft-orange">
+        <div class="label">Bills</div>
+        <div class="value">{{ totalBills }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-sm table-report">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Date</th>
+          <th>Bill No</th>
+          <th class="text-end">Amount</th>
+          <th class="text-end">GST</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let s of pagedSales; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ s.date | date : "dd-MMM-yyyy HH:mm" }}</td>
+          <td>{{ s.billNo }}</td>
+          <td class="text-end">₹{{ s.grandTotal }}</td>
+          <td class="text-end fw-semibold text-success">₹{{ s.gstTotal }}</td>
+        </tr>
+
+        <tr *ngIf="!filtered.length">
+          <td colspan="5" class="text-center text-muted py-3">
+            No GST records found
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="d-flex justify-content-end align-items-center gap-2 mt-2">
+    <button
+      class="btn btn-outline-secondary btn-sm"
+      [disabled]="currentPage === 1"
+      (click)="onPageChange(currentPage - 1)"
+    >
+      <i class="bi bi-chevron-left"></i>
+    </button>
+
+    <span class="small text-muted"> Page {{ currentPage }} </span>
+
+    <button
+      class="btn btn-outline-secondary btn-sm"
+      [disabled]="currentPage * pageSize >= filtered.length"
+      (click)="onPageChange(currentPage + 1)"
+    >
+      <i class="bi bi-chevron-right"></i>
+    </button>
+  </div>
+</div>

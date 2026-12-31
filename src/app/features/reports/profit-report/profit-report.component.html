@@ -1,0 +1,103 @@
+<div class="report-box">
+  <div class="d-flex justify-content-end align-items-center gap-2 mb-3">
+    <input
+      type="date"
+      class="form-control form-control-sm outline-input w-auto"
+      [(ngModel)]="fromDate"
+      title="Select start date"
+    />
+
+    <input
+      type="date"
+      class="form-control form-control-sm outline-input w-auto"
+      [(ngModel)]="toDate"
+      title="Select end date"
+    />
+
+    <button
+      class="btn btn-sm apply-button px-3"
+      (click)="applyFilter()"
+      title="Apply date filter"
+    >
+      Apply
+    </button>
+  </div>
+
+  <div class="row g-2 mb-3">
+    <div class="col-md-3">
+      <div class="card soft-blue">
+        <div class="label">Revenue</div>
+        <div class="value">₹{{ totalRevenue | number : "1.2-2" }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card soft-orange">
+        <div class="label">Cost</div>
+        <div class="value">₹{{ totalCost | number : "1.2-2" }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card soft-green">
+        <div class="label">Gross Profit</div>
+        <div class="value">₹{{ totalProfit | number : "1.2-2" }}</div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card soft-red">
+        <div class="label">Net Profit</div>
+        <div class="value">₹{{ netProfit | number : "1.2-2" }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-sm table-report">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Date</th>
+          <th>Bill No</th>
+          <th class="text-end">Revenue</th>
+          <th class="text-end">GST</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let s of pagedSales; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ s.date | date : "dd-MMM-yyyy HH:mm" }}</td>
+          <td>{{ s.billNo }}</td>
+          <td class="text-end fw-semibold">₹{{ s.grandTotal }}</td>
+          <td class="text-end text-muted">₹{{ s.gstTotal }}</td>
+        </tr>
+
+        <tr *ngIf="!filtered.length">
+          <td colspan="5" class="text-center text-muted py-3">No data found</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="d-flex justify-content-end align-items-center gap-2 mt-2">
+    <button
+      class="btn btn-outline-secondary btn-sm"
+      [disabled]="currentPage === 1"
+      (click)="onPageChange(currentPage - 1)"
+    >
+      <i class="bi bi-chevron-left"></i>
+    </button>
+
+    <span class="small text-muted"> Page {{ currentPage }} </span>
+
+    <button
+      class="btn btn-outline-secondary btn-sm"
+      [disabled]="currentPage * pageSize >= filtered.length"
+      (click)="onPageChange(currentPage + 1)"
+    >
+      <i class="bi bi-chevron-right"></i>
+    </button>
+  </div>
+</div>

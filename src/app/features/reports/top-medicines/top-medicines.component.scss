@@ -1,0 +1,45 @@
+.report-box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  font-size: 13px;
+}
+
+.table-report {
+  font-size: 12px;
+}
+
+.table-report thead th {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+ 
+.dropdown-wrap {
+  min-width: 140px;
+}
+ 
+.outline-select {
+  border: 1px solid #153558;
+  color: #153558;
+  background-color: #fff;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  box-shadow: none;
+}
+ 
+.outline-select:focus {
+  border-color: #153558;
+  box-shadow: 0 0 0 2px rgba(21, 53, 88, 0.15);
+}
+ 
+.outline-select:hover {
+  background: #f4f8fb;
+}
+ 
+.outline-select:focus-visible {
+  outline: none;
+}
+

@@ -1,0 +1,114 @@
+<div class="med-page">
+  <div class="med-page-header">
+    <div>
+      <h4 class="title">Inventory History</h4>
+      <p class="subtitle">Complete stock movement log</p>
+    </div>
+
+    <div class="actions d-flex align-items-center gap-2">
+      <select
+        class="form-select form-select-sm outline-select"
+        style="width: 140px"
+        [(ngModel)]="filterType"
+        (change)="applyFilter()"
+        title="Filter by stock movement type"
+      >
+        <option value="">All</option>
+        <option value="INWARD">Inward</option>
+        <option value="ADJUSTMENT">Adjustment</option>
+        <option value="SALE">Sale</option>
+      </select>
+
+      <input
+        type="text"
+        class="form-control form-control-sm outline-input search-box"
+        placeholder="Search medicine..."
+        [(ngModel)]="filterText"
+        (input)="applyFilter()"
+        title="Search by medicine name or batch"
+      />
+    </div>
+  </div>
+
+  <div class="card med-card">
+    <div class="table-responsive">
+      <table class="table med-table align-middle mb-0 text-muted">
+        <thead class="ih">
+          <tr>
+            <th width="60">No</th>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Medicine</th>
+            <th>Batch</th>
+            <th class="text-end">Qty</th>
+            <th>Reason</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let h of pagedHistory; let i = index">
+            <td class="text-muted">
+              {{ (currentPage - 1) * pageSize + i + 1 }}
+            </td>
+
+            <td>{{ h.date | date : "dd-MMM-yyyy HH:mm" }}</td>
+
+            <td>
+              <span
+                class="badge history-badge"
+                [ngClass]="{
+                  'bg-success': h.type === 'INWARD',
+                  'bg-danger': h.type === 'ADJUSTMENT',
+                  'badge-sale': h.type === 'SALE'
+                }"
+              >
+                {{ h.type }}
+              </span>
+            </td>
+
+            <td class="fw-semibold">{{ h.medicineName }}</td>
+            <td>{{ h.batchNo }}</td>
+
+            <td
+              class="text-end fw-semibold"
+              [ngClass]="{
+                'text-success': h.qty > 0,
+                'text-danger': h.qty < 0
+              }"
+            >
+              {{ h.qty > 0 ? "+" : "" }}{{ h.qty }}
+            </td>
+
+            <td>{{ h.reason }}</td>
+          </tr>
+
+          <tr *ngIf="!filtered.length">
+            <td colspan="6" class="text-center text-muted py-4">
+              No history found
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="d-flex justify-content-end align-items-center gap-2 mt-2">
+    <button
+      class="btn btn-outline-secondary btn-sm"
+      [disabled]="currentPage === 1"
+      (click)="onPageChange(currentPage - 1)"
+    >
+      <i class="bi bi-chevron-left"></i>
+    </button>
+
+    <span class="small text-muted"> Page {{ currentPage }} </span>
+
+    <button
+      class="btn btn-outline-secondary btn-sm"
+      [disabled]="currentPage * pageSize >= filtered.length"
+      (click)="onPageChange(currentPage + 1)"
+    >
+      <i class="bi bi-chevron-right"></i>
+    </button>
+  </div>
+</div>
+

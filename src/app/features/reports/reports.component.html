@@ -1,0 +1,64 @@
+<div class="reports-page">
+  <h4 class="title">Reports</h4>
+  <p class="subtitle">Business & performance insights</p>
+ 
+  <div class="reports-grid">
+    <div
+      class="report-card"
+      routerLink="sales-summary"
+      routerLinkActive="active"
+    >
+       Sales Summary
+    </div>
+
+    <div
+      class="report-card"
+      routerLink="stock-health"
+      routerLinkActive="active"
+    >
+       Stock Health
+    </div>
+
+    <div
+      class="report-card"
+      routerLink="expiry-report"
+      routerLinkActive="active"
+    >
+       Expiry Report
+    </div>
+
+    <div
+      class="report-card"
+      routerLink="stock-movement"
+      routerLinkActive="active"
+    >
+       Stock Movement
+    </div>
+
+    <div
+      class="report-card"
+      routerLink="top-medicines"
+      routerLinkActive="active"
+    >
+       Top Medicines
+    </div>
+
+    <div
+      class="report-card"
+      routerLink="profit-report"
+      routerLinkActive="active"
+    >
+      Profit Report
+    </div>
+
+    <div class="report-card" routerLink="gst-report" routerLinkActive="active">
+      GST Report
+    </div>
+  </div>
+ 
+  <hr class="my-2" />
+ 
+  <div class="report-content">
+    <router-outlet></router-outlet>
+  </div>
+</div>

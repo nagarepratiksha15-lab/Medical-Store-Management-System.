@@ -1,0 +1,349 @@
+
+<div *ngIf="viewMode === 'list'" class="med-page">
+  <div class="med-page-header">
+    <div>
+      <h4 class="title">Medicine Master</h4>
+      <p class="subtitle">Manage medicines and stock details</p>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-outline-danger btn-sm" (click)="openStockAdjustment()">Adjust Stock</button>
+      <button class="btn btn-outline-success btn-sm" (click)="openStockInward()">+ Add Stock</button>
+      <button class="btn btn-light border action-icon-btn" title="Export to Excel" (click)="exportToExcel()">
+        <i class="bi bi-download"></i>
+      </button>
+
+      <input type="text" class="form-control form-control-sm search-box"
+        placeholder="Search medicine..." [(ngModel)]="searchText" (input)="search()" />
+
+      <button class="btn add-medicine-btn btn-sm" (click)="openAddForm()">Add Medicine</button>
+
+      <button class="btn btn-light border action-icon-btn" title="Import from Excel" (click)="fileInput.click()">
+        <i class="bi bi-upload"></i>
+      </button>
+      <input type="file" #fileInput hidden accept=".xlsx,.xls" (change)="importFromExcel($event)" />
+    </div>
+  </div>
+
+  <div class="card med-card">
+    <div class="table-responsive">
+      <table class="table med-table align-middle mb-0">
+        <thead>
+          <tr>
+            <th width="60">No</th>
+            <th>Name</th>
+            <th>Batch</th>
+            <th>Stock</th>
+            <th>Expiry</th>
+            <th>Status</th>
+            <th class="text-center" width="120">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let m of pagedMedicines; let i = index">
+            <td class="text-muted">{{ (currentPage - 1) * pageSize + i + 1 }}</td>
+            <td class="fw-semibold">{{ m.name }}</td>
+            <td>{{ m.batchNo }}</td>
+            <td>{{ m.stock }}</td>
+            <td>{{ m.expiry | date : "dd-MMM-yyyy" }}</td>
+            <td>
+              <span *ngIf="isExpired(m)" class="status expired">Expired</span>
+              <span *ngIf="!isExpired(m) && isNearExpiry(m)" class="status near">Near Expiry</span>
+              <span *ngIf="!isExpired(m) && !isNearExpiry(m) && isReorderNeeded(m)" class="status reorder">Reorder</span>
+              <span *ngIf="!isExpired(m) && !isNearExpiry(m) && !isReorderNeeded(m)" class="status ok">OK</span>
+            </td>
+            <td class="text-center">
+              <button class="btn btn-sm btn-light border me-1 action-btn" title="Edit" (click)="edit(m)">
+                <i class="bi bi-pencil-square"></i>
+              </button>
+              <button class="btn btn-sm btn-light border text-danger action-btn" title="Delete" (click)="delete(m.id!)">
+                <i class="bi bi-trash"></i>
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="!filtered.length">
+            <td colspan="7" class="text-center text-muted py-4">No medicines found</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="d-flex justify-content-end align-items-center gap-2 mt-2 p-2">
+        <button class="btn btn-outline-secondary btn-sm"
+          [disabled]="currentPage === 1" (click)="onPageChange(currentPage - 1)">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+        <span class="small text-muted">Page {{ currentPage }}</span>
+        <button class="btn btn-outline-secondary btn-sm"
+          [disabled]="currentPage * pageSize >= filtered.length"
+          (click)="onPageChange(currentPage + 1)">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add / Edit Medicine Form -->
+<div *ngIf="viewMode === 'form'" class="med-page">
+  <div class="card med-card">
+    <div class="card-header form-header">
+      <h5 class="mb-0 fw-semibold">
+        {{ editingId ? "Edit Medicine" : "Add New Medicine" }}
+      </h5>
+    </div>
+
+    <div class="card-body">
+      <p class="text-danger small" *ngIf="error">{{ error }}</p>
+
+      <form [formGroup]="form">
+        <div class="row g-2 mb-3">
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Medicine Name</label>
+            <input class="form-control" formControlName="name" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Brand</label>
+            <input class="form-control" formControlName="brand" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Category</label>
+            <select class="form-select" formControlName="category">
+              <option value="">Select Category</option>
+              <option *ngFor="let category of categories" [value]="category.name">
+                {{ category.name }}
+              </option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Unit</label>
+            <select class="form-select" formControlName="unit">
+              <option value="">Select Unit</option>
+              <option *ngFor="let unit of units" [value]="unit.name">
+                {{ unit.name }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row g-2 mb-3">
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Batch No</label>
+            <input class="form-control" formControlName="batchNo" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Company / Manufacturer</label>
+            <select class="form-select" formControlName="manufacturer">
+              <option value="">Select Company</option>
+              <option *ngFor="let company of companies" [value]="company.name">
+                {{ company.name }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row g-2 mb-3">
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">MRP (₹)</label>
+            <input type="number" class="form-control" formControlName="mrp" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Selling Price (₹)</label>
+            <input type="number" class="form-control" formControlName="sellingPrice" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">GST %</label>
+            <input type="number" class="form-control" formControlName="gstPercent" />
+          </div>
+        </div>
+
+        <div class="row g-2 mb-3">
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Stock Qty</label>
+            <input type="number" class="form-control" formControlName="stock" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Min Stock</label>
+            <input type="number" class="form-control" formControlName="minStockLevel" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Barcode</label>
+            <input class="form-control" formControlName="barcode" />
+          </div>
+        </div>
+
+        <div class="row g-2 mb-4">
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Manufacture Date</label>
+            <input type="date" class="form-control" formControlName="manufactureDate" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Expiry Date</label>
+            <input type="date" class="form-control" formControlName="expiry" />
+          </div>
+        </div>
+
+        <div class="row g-2 mb-3">
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Purchase Price (₹)</label>
+            <input type="number" class="form-control" formControlName="purchasePrice" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">HSN Code</label>
+            <input class="form-control" formControlName="hsnCode" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Schedule</label>
+            <select class="form-select" formControlName="schedule">
+              <option value="OTC">OTC</option>
+              <option value="H1">H1</option>
+              <option value="X">X</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row g-2 mb-3">
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Reorder Level</label>
+            <input type="number" class="form-control" formControlName="reorderLevel" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Rack Location</label>
+            <input class="form-control" formControlName="rackLocation" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Supplier</label>
+            <select class="form-select" formControlName="supplier">
+              <option value="">Select Supplier</option>
+              <option *ngFor="let supplier of suppliers" [value]="supplier.name">
+                {{ supplier.name }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row g-2 mb-4">
+          <div class="col-md-12">
+            <label class="form-label small fw-semibold">Notes</label>
+            <textarea class="form-control" rows="2" formControlName="notes"></textarea>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-primary btn-sm px-4" (click)="save()">
+            {{ editingId ? "Update" : "Add" }}
+          </button>
+          <button type="button" class="btn btn-outline-secondary btn-sm px-4" (click)="cancelForm()">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Stock Inward -->
+<div *ngIf="viewMode === 'stock-inward'" class="med-page">
+  <div class="card med-card">
+    <div class="card-header form-header">
+      <h5 class="mb-0 fw-semibold">Stock Inward</h5>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="stockForm">
+        <div class="row g-2 mb-3">
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Medicine</label>
+            <select class="form-select" formControlName="medicineId">
+              <option value="">Select medicine</option>
+              <option *ngFor="let m of medicines" [value]="m.id">
+                {{ m.name }} ({{ m.batchNo }})
+              </option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Quantity</label>
+            <input type="number" class="form-control" formControlName="qty" />
+          </div>
+        </div>
+
+        <div class="row g-2 mb-3">
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Purchase Price</label>
+            <input type="number" class="form-control" formControlName="purchasePrice" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Supplier</label>
+            <select class="form-select" formControlName="supplier">
+              <option value="">Select Supplier</option>
+              <option *ngFor="let supplier of suppliers" [value]="supplier.name">
+                {{ supplier.name }}
+              </option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Invoice No</label>
+            <input class="form-control" formControlName="invoiceNo" />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">Notes</label>
+          <textarea class="form-control" rows="2" formControlName="notes"></textarea>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-success btn-sm px-4" (click)="saveStockInward()">Save</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm px-4" (click)="viewMode = 'list'">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Stock Adjustment -->
+<div *ngIf="viewMode === 'stock-adjustment'" class="med-page">
+  <div class="card med-card">
+    <div class="card-header form-header">
+      <h5 class="mb-0 fw-semibold">Stock Adjustment</h5>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="adjustForm">
+        <div class="row g-2 mb-3">
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Medicine</label>
+            <select class="form-select" formControlName="medicineId">
+              <option value="">Select medicine</option>
+              <option *ngFor="let m of medicines" [value]="m.id">
+                {{ m.name }} ({{ m.batchNo }})
+              </option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Quantity</label>
+            <input type="number" class="form-control" formControlName="qty" />
+          </div>
+        </div>
+
+        <div class="row g-2 mb-3">
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Reason</label>
+            <select class="form-select" formControlName="reason">
+              <option value="Expired">Expired</option>
+              <option value="Damaged">Damaged</option>
+              <option value="Lost">Lost</option>
+              <option value="Return">Return to Supplier</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Notes</label>
+            <input class="form-control" formControlName="notes" />
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-danger btn-sm px-4" (click)="saveStockAdjustment()">Adjust Stock</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm px-4" (click)="viewMode = 'list'">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

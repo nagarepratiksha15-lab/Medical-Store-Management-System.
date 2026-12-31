@@ -1,0 +1,18 @@
+
+<div class="layout">
+
+  <app-header (toggleSidebar)="toggleSidebar()" class="shadow-sm"></app-header>
+
+  <div class="body-area">
+    <app-sidebar [collapsed]="isSidebarCollapsed" class="shadow-sm"></app-sidebar>
+
+    <main class="content-area shadow-sm">
+      <div class="page-card">
+        <router-outlet></router-outlet>
+      </div>
+    </main>
+  </div>
+
+  <app-footer class="shadow-sm"></app-footer>
+
+</div>

@@ -1,0 +1,127 @@
+<!-- <div class="backup-card shadow-sm">
+ 
+  <div class="backup-header">
+    <div>
+      <h5>Backup & Restore</h5>
+      <span>Protect your business data</span>
+    </div>
+    <i class="bi bi-cloud-check backup-icon"></i>
+  </div>
+ 
+  <div class="backup-status">
+    <i class="bi bi-clock-history"></i>
+    <div>
+      <div class="label">Last Backup</div>
+      <div class="value">
+        {{ lastBackup ? (lastBackup | date : "dd-MMM-yyyy HH:mm") : "Never" }}
+      </div>
+    </div>
+  </div>
+ 
+  <div class="backup-actions">
+
+    <button class="btn btn-backup btn-sm px-3" (click)="createBackup()">
+      <i class="bi bi-download me-1"></i>
+      Create Backup
+    </button>
+
+    <label class="btn btn-outline-danger btn-sm px-3 mb-0">
+      <i class="bi bi-upload me-1"></i>
+      Restore
+      <input
+        type="file"
+        hidden
+        accept=".json"
+        (change)="restoreBackup($event)"
+      />
+    </label>
+
+  </div>
+ 
+  <div class="backup-info">
+    <div class="info-row">
+      <i class="bi bi-database-check"></i>
+      <span>Includes medicines, sales, stock & history</span>
+    </div>
+
+    <div class="info-row">
+      <i class="bi bi-exclamation-triangle"></i>
+      <span>Restore will overwrite current data</span>
+    </div>
+
+    <div class="info-row">
+      <i class="bi bi-shield-lock"></i>
+      <span>Keep backup files in a secure place</span>
+    </div>
+  </div>
+
+</div> -->
+
+
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+
+    <div class="col-lg-6 col-md-8">
+
+      <div class="backup-card shadow-sm p-4">
+
+        <div class="backup-header d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h4 class="mb-0">Backup & Restore</h4>
+            <small class="text-muted">Protect your business data</small>
+          </div>
+          <i class="bi bi-cloud-check fs-1 text-primary"></i>
+        </div>
+
+        <div class="backup-status d-flex align-items-center mb-4">
+          <i class="bi bi-clock-history fs-4 me-3"></i>
+          <div>
+            <div class="label text-muted">Last Backup</div>
+            <div class="value fw-bold">
+              {{ lastBackup ? (lastBackup | date : "dd-MMM-yyyy HH:mm") : "Never" }}
+            </div>
+          </div>
+        </div>
+
+        <div class="backup-actions d-flex gap-3 mb-4">
+          <button class="btn btn-backup px-4" (click)="createBackup()">
+            <i class="bi bi-download me-1"></i>
+            Create Backup
+          </button>
+
+          <label class="btn btn-outline-danger px-4 mb-0">
+            <i class="bi bi-upload me-1"></i>
+            Restore
+            <input
+              type="file"
+              hidden
+              accept=".json"
+              (change)="restoreBackup($event)"
+            />
+          </label>
+        </div>
+
+        <div class="backup-info small text-muted">
+          <div class="mb-2">
+            <i class="bi bi-database-check me-2"></i>
+            Includes medicines, sales, stock & history
+          </div>
+
+          <div class="mb-2">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            Restore will overwrite current data
+          </div>
+
+          <div>
+            <i class="bi bi-shield-lock me-2"></i>
+            Keep backup files in a secure place
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,138 @@
+<div class="pos-container">
+  <div class="pos-left">
+    <div class="search-box">
+      <input
+        type="text"
+        class="form-control search-input"
+        placeholder="Search medicine..."
+        [(ngModel)]="searchText"
+        (input)="filterMedicines()"
+      />
+
+      <div class="search-results" *ngIf="filtered.length">
+        <div
+          class="result-item"
+          *ngFor="let m of filtered"
+          (click)="addToCart(m)"
+        >
+          <strong>{{ m.name }}</strong>
+          <span class="batch">({{ m.batchNo }})</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-table">
+      <table class="table table-sm align-middle">
+        <thead>
+          <tr class="head-text">
+            <th>Medicine</th>
+            <th class="text-end">Price</th>
+            <th class="text-center">Qty</th>
+            <th class="text-end">Total</th>
+            <th></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let c of cart">
+            <td>
+              <div class="item-name">{{ c.name }}</div>
+              <div class="item-batch">{{ c.batchNo }}</div>
+            </td>
+
+            <td class="text-end">₹{{ c.price }}</td>
+
+            <td class="text-center">
+              <input
+                type="number"
+                class="form-control form-control-sm qty-input"
+                [(ngModel)]="c.qty"
+                min="1"
+                (change)="updateItem(c)"
+              />
+            </td>
+
+            <td class="text-end fw-semibold">₹{{ c.grandTotal }}</td>
+
+            <td class="text-end">
+              <button
+                class="btn btn-sm btn-link text-danger"
+                (click)="removeItem(c)"
+              >
+                🗑
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="!cart.length">
+            <td colspan="5" class="empty-cart">No items added</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngIf="printedBill as bill" class="invoice-preview">
+      <app-invoice-print [bill]="bill"></app-invoice-print>
+    </div>
+  </div>
+
+  <div class="pos-right">
+    <div class="summary-card">
+      <h6 class="summary-title">Bill Summary</h6>
+
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span>₹{{ subtotal }}</span>
+      </div>
+
+      <div class="summary-row">
+        <span>GST</span>
+        <span>₹{{ gstTotal }}</span>
+      </div>
+
+      <div class="summary-row total">
+        <span>Total</span>
+        <span>₹{{ grandTotal }}</span>
+      </div>
+
+      <div class="payment-box">
+        <label>Payment Method</label>
+
+        <select
+          class="form-select form-select-sm"
+          [(ngModel)]="paymentMode"
+          (change)="onPaymentModeChange()"
+        >
+          <option value="">Select Payment</option>
+          <option value="CASH">Cash</option>
+          <option value="UPI">UPI</option>
+          <option value="CARD">Card</option>
+        </select>
+      </div>
+
+      <div *ngIf="showUpiBox" class="upi-box text-center">
+        <div class="upi-title">Scan to Pay</div>
+        <img [src]="upiQrDataUrl" class="upi-qr" />
+        <div class="upi-amount">₹{{ grandTotal }}</div>
+      </div>
+
+      <div class="summary-actions row g-2">
+        <div class="col-6">
+          <button class="btn btn-outline-secondary w-100" (click)="clearBill()">
+            Clear
+          </button>
+        </div>
+
+        <div class="col-6">
+          <button
+            class="btn pay-btn w-100"
+            [disabled]="!cart.length || !paymentMode"
+            (click)="payAndSave()"
+          >
+            Pay
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,151 @@
+
+.pos-container {
+  display: flex;
+  gap: 12px;
+  height: calc(100vh - 160px);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+}
+ 
+.pos-left {
+  flex: 2;
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.05);
+  display: flex;
+  flex-direction: column;
+}
+ 
+.pos-right {
+  flex: 1;
+  background: #fff;
+  border-radius: 10px;
+  padding: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.05);
+}
+ 
+.search-input {
+  font-size: 13px;
+}
+
+.search-results {
+  position: absolute;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  max-height: 180px;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.result-item {
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.result-item:hover {
+  background: #f3f4f6;
+}
+
+.batch {
+  color: #6b7280;
+  font-size: 11px;
+}
+ 
+.cart-table {
+  flex: 1;
+  overflow-y: auto;
+  margin-top: 10px;
+}
+
+.item-name {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.item-batch {
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.qty-input {
+  width: 60px;
+  text-align: center;
+}
+
+.empty-cart {
+  text-align: center;
+  color: #9ca3af;
+  padding: 12px;
+}
+ 
+.summary-title {
+  font-weight: 500;
+  color: #6b7280;
+  margin-bottom: 10px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.summary-row.total {
+  font-size: 16px;
+  font-weight: 500;
+  color: #6b7280;
+  border-top: 1px dashed #e5e7eb;
+  padding-top: 6px;
+}
+ 
+.payment-box {
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.payment-box label {
+  font-weight: 600;
+  margin-bottom: 4px;
+  display: block;
+}
+ 
+.upi-box {
+  margin-top: 12px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #f0fdf4;
+  border: 1px dashed #22c55e;
+}
+
+.upi-title {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.upi-qr {
+  width: 140px;
+  height: 140px;
+  margin: 6px auto;
+  display: block;
+}
+
+.upi-amount {
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.summary-actions {
+  margin-top: 12px;
+}
+
+.head-text th{
+  color: #6b7280;
+}
+.pay-btn{
+  color: #ffffff;
+  background-color: #153558 !important;
+  border: #153558 !important;
+}

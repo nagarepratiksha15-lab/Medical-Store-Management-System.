@@ -1,0 +1,151 @@
+.history-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.history-card h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #374151;
+  margin-bottom: 14px;
+}
+
+.filters {
+  background: #f9fafb;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.filters .form-control,
+.filters .form-select {
+  font-size: 12px;
+  height: 34px;
+}
+
+.filters .btn {
+  font-size: 12px;
+  height: 34px;
+}
+
+.table {
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.table thead th {
+  background: #f3f4f6;
+  color: #374151;
+  font-weight: 600;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 12px;
+}
+
+.table tbody tr {
+  transition: background 0.15s ease;
+}
+
+.table tbody tr:hover {
+  background: #f9fafb;
+}
+
+.table td,
+.table th {
+  padding: 8px 10px;
+}
+
+.table td.text-end {
+  font-weight: 600;
+  color: #111827;
+}
+
+.badge {
+  font-size: 10px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.table .btn-outline-primary {
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.table .text-muted {
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .filters .col-md-3,
+  .filters .col-md-2,
+  .filters .col-md-1 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+.search-btn {
+  color: #ffffff !important;
+  background-color: #153558 !important;
+}
+
+.btn-outline-custom {
+  color: #153558;
+  border: 1px solid #153558;
+  background-color: transparent;
+}
+
+.btn-outline-custom:hover {
+  background-color: #153558;
+  color: #fff;
+}
+
+.btn-outline-custom:focus {
+  box-shadow: 0 0 0 0.2rem rgba(21, 53, 88, 0.25);
+}
+
+.outline-input {
+  border: 1px solid #153558;
+  color: #153558;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  box-shadow: none;
+  background-color: #fff;
+}
+
+.outline-input::placeholder {
+  color: #9ca3af;
+}
+
+.outline-input:hover {
+  background: #f4f8fb;
+}
+
+.outline-input:focus {
+  border-color: #153558;
+  box-shadow: 0 0 0 2px rgba(21, 53, 88, 0.15);
+  outline: none;
+}
+
+.outline-select {
+  border: 1px solid #153558;
+  color: #153558;
+  background-color: #fff;
+  font-size: 12px;
+  // padding: 4px 10px;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.outline-select:hover {
+  background: #f4f8fb;
+}
+
+.outline-select:focus {
+  border-color: #153558;
+  box-shadow: 0 0 0 2px rgba(21, 53, 88, 0.15);
+  outline: none;
+}

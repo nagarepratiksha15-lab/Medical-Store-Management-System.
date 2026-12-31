@@ -1,0 +1,77 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap");
+
+@page {
+  size: 58mm auto;
+  margin: 0;
+}
+
+.invoice {
+  width: 80mm;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  padding: 6px;
+  color: #000;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 4px;
+
+  .store-name {
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .small {
+    font-size: 10px;
+  }
+}
+
+.bill-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+}
+
+.items {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+
+  th,
+  td {
+    padding: 2px;
+    border-bottom: 1px dashed #000;
+  }
+
+  .r {
+    text-align: right;
+  }
+}
+
+.totals {
+  font-size: 11px;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .grand {
+    font-weight: bold;
+    border-top: 1px solid #000;
+    margin-top: 4px;
+    padding-top: 4px;
+  }
+}
+
+.footer {
+  text-align: center;
+  font-size: 10px;
+  margin-top: 6px;
+}
+
+.btn-print{
+  color: #ffffff;
+  background-color: #153558 !important;
+}

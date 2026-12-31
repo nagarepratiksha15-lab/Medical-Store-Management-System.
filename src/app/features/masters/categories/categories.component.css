@@ -1,0 +1,260 @@
+.categories-container {
+  padding: 25px;
+  background: #f5f7fb;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: #243247;
+}
+
+/* Page Header */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.page-header h2 {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: #172b4d;
+}
+
+.page-header p {
+  margin: 0;
+  color: #718096;
+  font-size: 14px;
+}
+
+/* Form Card */
+.category-form,
+.category-list {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 25px;
+  border: 1px solid #e6ebf2;
+  box-shadow: 0 4px 15px rgba(25, 42, 70, 0.05);
+}
+
+.category-form h3,
+.category-list h3 {
+  margin: 0 0 22px;
+  color: #243b53;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+/* Form Layout */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #344563;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #d7deea;
+  border-radius: 7px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #243247;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #2878d0;
+  box-shadow: 0 0 0 3px rgba(40, 120, 208, 0.12);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 85px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #a0aec0;
+}
+
+/* Form Buttons */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.form-actions button {
+  border: none;
+  padding: 11px 20px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.form-actions button[type="submit"] {
+  background: #1976d2;
+  color: #ffffff;
+}
+
+.form-actions button[type="submit"]:hover:not(:disabled) {
+  background: #125eaa;
+  transform: translateY(-1px);
+}
+
+.form-actions button[type="submit"]:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.cancel-btn {
+  background: #edf1f7;
+  color: #344563;
+}
+
+.cancel-btn:hover {
+  background: #dfe6ef;
+}
+
+/* Table */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+thead {
+  background: #f0f5fb;
+}
+
+th {
+  color: #43546b;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  padding: 15px 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+td {
+  padding: 15px 14px;
+  font-size: 14px;
+  color: #4a5568;
+  border-bottom: 1px solid #edf0f5;
+}
+
+tbody tr:hover {
+  background: #f8faff;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Action Buttons */
+.actions {
+  white-space: nowrap;
+}
+
+.actions button {
+  border: none;
+  padding: 7px 12px;
+  margin-right: 7px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.edit-btn {
+  background: #e2efff;
+  color: #1766b1;
+}
+
+.edit-btn:hover {
+  background: #c9e1ff;
+}
+
+.delete-btn {
+  background: #ffe7e7;
+  color: #c62828;
+}
+
+.delete-btn:hover {
+  background: #ffd0d0;
+}
+
+/* Empty State */
+.empty-message {
+  text-align: center;
+  padding: 35px 15px;
+  color: #8995a7;
+  font-size: 14px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .categories-container {
+    padding: 15px;
+  }
+
+  .page-header h2 {
+    font-size: 22px;
+  }
+
+  .category-form,
+  .category-list {
+    padding: 17px;
+  }
+
+  .form-actions {
+    flex-wrap: wrap;
+  }
+
+  .form-actions button {
+    flex: 1;
+  }
+
+  th,
+  td {
+    padding: 11px 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .categories-container {
+    padding: 10px;
+  }
+
+  .category-form,
+  .category-list {
+    padding: 14px;
+  }
+
+  .actions button {
+    margin-bottom: 5px;
+  }
+}

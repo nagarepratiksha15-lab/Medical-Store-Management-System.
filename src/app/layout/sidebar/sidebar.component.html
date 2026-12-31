@@ -1,0 +1,112 @@
+
+<div class="sidebar" [class.collapsed]="collapsed">
+
+  <a routerLink="/app/dashboard"
+     routerLinkActive="active"
+     data-tooltip="Dashboard">
+    <i class="fa-solid fa-chart-line icon"></i>
+    <span class="text">Dashboard</span>
+  </a>
+
+  <a routerLink="/app/medicines"
+     routerLinkActive="active"
+     data-tooltip="Medicine">
+    <i class="fa-solid fa-pills icon"></i>
+    <span class="text">Medicines</span>
+  </a>
+
+  <a routerLink="/app/billing"
+     routerLinkActive="active"
+     data-tooltip="Invoice">
+    <i class="fa-solid fa-file-invoice-dollar icon"></i>
+    <span class="text">Invoice</span>
+  </a>
+
+  <!-- Smart Medicine Reorder -->
+  <a routerLink="/app/smart-reorder"
+     routerLinkActive="active"
+     data-tooltip="Smart Reorder">
+    <i class="fa-solid fa-boxes-stacked icon"></i>
+    <span class="text">Smart Reorder</span>
+  </a>
+
+  <!-- Online Orders -->
+  <a routerLink="/app/online-orders"
+     routerLinkActive="active"
+     data-tooltip="Online Orders">
+    <i class="fa-solid fa-cart-shopping icon"></i>
+    <span class="text">Online Orders</span>
+  </a>
+
+  <a routerLink="/app/reports"
+     routerLinkActive="active"
+     data-tooltip="Reports">
+    <i class="fa-solid fa-chart-column icon"></i>
+    <span class="text">Reports</span>
+  </a>
+
+  <a routerLink="/app/backup"
+     routerLinkActive="active"
+     data-tooltip="Backup">
+    <i class="fa-solid fa-database icon"></i>
+    <span class="text">Backup</span>
+  </a>
+
+  <a routerLink="/app/inventory-history"
+     routerLinkActive="active"
+     data-tooltip="Inventory History">
+    <i class="fa-solid fa-clipboard-list icon"></i>
+    <span class="text">Inventory History</span>
+  </a>
+
+  <a routerLink="/app/bill-history"
+     routerLinkActive="active"
+     data-tooltip="Invoice History">
+    <i class="fa-solid fa-receipt icon"></i>
+    <span class="text">Invoice History</span>
+  </a>
+
+  <!-- Online Pharmacy -->
+  <a routerLink="/store"
+     routerLinkActive="active"
+     data-tooltip="Online Pharmacy">
+    <i class="fa-solid fa-cart-plus icon"></i>
+    <span class="text">Online Pharmacy</span>
+  </a>
+
+  <!-- IPD Menu -->
+  <div class="sidebar-item ipd-parent" (click)="toggleIpdMenu()">
+    <div class="d-flex align-items-center gap-2">
+      <i class="fa-solid fa-hospital icon"></i>
+      <span class="text">IPD</span>
+    </div>
+
+    <i class="fa-solid fa-chevron-right arrow"
+       [class.rotate]="isIpdOpen"></i>
+  </div>
+
+  <div class="ipd-submenu" *ngIf="isIpdOpen">
+
+    <a routerLink="/app/ipd/dashboard" routerLinkActive="active">
+      <i class="fa-solid fa-gauge icon"></i>
+      <span class="text">IPD Dashboard</span>
+    </a>
+
+    <a routerLink="/app/ipd/admission" routerLinkActive="active">
+      <i class="fa-solid fa-bed icon"></i>
+      <span class="text">Patient Admission</span>
+    </a>
+
+    <a routerLink="/app/ipd/patient/1/ledger" routerLinkActive="active">
+      <i class="fa-solid fa-book icon"></i>
+      <span class="text">Patient Ledger</span>
+    </a>
+
+    <a routerLink="/app/ipd/patient/1/billing" routerLinkActive="active">
+      <i class="fa-solid fa-file-invoice icon"></i>
+      <span class="text">IPD Billing</span>
+    </a>
+
+  </div>
+
+</div>

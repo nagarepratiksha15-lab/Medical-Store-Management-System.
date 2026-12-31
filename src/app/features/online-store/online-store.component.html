@@ -1,0 +1,281 @@
+<div class="store-container">
+
+  <!-- Header -->
+  <header class="store-header">
+    <div class="header-content">
+      <div class="brand-icon">✚</div>
+
+      <div>
+        <h1>Online Pharmacy</h1>
+        <p>Your health, our priority. Order medicines for home delivery.</p>
+      </div>
+    </div>
+
+    <div class="cart-count">
+      <span>🛒</span>
+      <span>Cart: {{ cart.length }}</span>
+    </div>
+  </header>
+
+  <!-- Messages -->
+  <div class="error-message" *ngIf="error">
+    ⚠️ {{ error }}
+  </div>
+
+  <div class="success-message" *ngIf="message">
+    ✓ {{ message }}
+  </div>
+
+  <!-- Main Layout -->
+  <div class="store-layout">
+
+    <!-- Medicine Section -->
+    <section class="medicine-section">
+
+      <div class="section-heading">
+        <div>
+          <h2 class="section-title">Find Your Medicines</h2>
+          <p class="section-subtitle">
+            Browse medicines available in our store.
+          </p>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+
+        <input
+          type="search"
+          [(ngModel)]="searchText"
+          name="searchText"
+          placeholder="Search medicine, brand or category..."
+          aria-label="Search medicines"
+        />
+      </div>
+
+      <div class="loading-state" *ngIf="loading">
+        <div class="loader"></div>
+        <p>Loading medicines...</p>
+      </div>
+
+      <div class="empty-state" *ngIf="!loading && !error && availableMedicines.length === 0">
+        <div class="empty-icon">💊</div>
+        <h3>No medicines found</h3>
+        <p>Try another search or check your medicine inventory.</p>
+      </div>
+
+      <!-- Medicine Cards -->
+      <div class="medicine-grid" *ngIf="!loading">
+
+        <article
+          class="medicine-card"
+          *ngFor="let medicine of availableMedicines"
+        >
+          <div class="medicine-icon">💊</div>
+
+          <span class="category-label">
+            {{ medicine.category || 'Medicine' }}
+          </span>
+
+          <h3>{{ medicine.name }}</h3>
+
+          <p class="brand-name">
+            {{ medicine.brand || 'Brand not specified' }}
+          </p>
+
+          <div class="medicine-details">
+            <span class="stock-label">
+              ✓ In stock: {{ medicine.stock }}
+            </span>
+          </div>
+
+          <p class="prescription-label" *ngIf="requiresPrescription(medicine)">
+            Prescription review required
+          </p>
+
+          <div class="medicine-card-footer">
+            <div class="price">
+              {{ medicine.sellingPrice | currency:'INR':'symbol':'1.2-2' }}
+            </div>
+
+            <button
+              type="button"
+              class="add-button"
+              (click)="addToCart(medicine)"
+            >
+              + Add to Cart
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Cart and Checkout -->
+    <aside class="right-panel">
+
+      <section class="cart-section">
+
+        <h2 class="section-title">
+          <span>🛒</span> Your Cart
+          <span class="cart-badge">{{ cart.length }}</span>
+        </h2>
+
+        <div class="empty-state compact" *ngIf="cart.length === 0">
+          <div class="empty-icon">🛍️</div>
+          <p>Your cart is empty.</p>
+          <small>Add medicines to continue.</small>
+        </div>
+
+        <div class="cart-item" *ngFor="let item of cart">
+
+          <div class="cart-item-top">
+            <div>
+              <h3>{{ item.name }}</h3>
+              <p>{{ item.price | currency:'INR':'symbol':'1.2-2' }} each</p>
+            </div>
+
+            <button
+              type="button"
+              class="remove-button"
+              (click)="removeFromCart(item)"
+              aria-label="Remove medicine"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div class="cart-item-bottom">
+
+            <div class="quantity-controls">
+              <button
+                type="button"
+                (click)="changeQuantity(item, -1)"
+                aria-label="Decrease quantity"
+              >
+                −
+              </button>
+
+              <span>{{ item.quantity }}</span>
+
+              <button
+                type="button"
+                (click)="changeQuantity(item, 1)"
+                aria-label="Increase quantity"
+              >
+                +
+              </button>
+            </div>
+
+            <strong>
+              {{ item.price * item.quantity | currency:'INR':'symbol':'1.2-2' }}
+            </strong>
+
+          </div>
+
+        </div>
+
+        <div class="cart-total">
+          <span>Total Amount</span>
+          <strong>{{ total | currency:'INR':'symbol':'1.2-2' }}</strong>
+        </div>
+
+      </section>
+
+      <!-- Delivery Form -->
+      <section class="checkout-section">
+
+        <div class="checkout-heading">
+          <span class="delivery-icon">🚚</span>
+          <div>
+            <h2>Delivery Details</h2>
+            <p>Enter your details for delivery.</p>
+          </div>
+        </div>
+
+        <form (ngSubmit)="placeOrder()" #checkoutForm="ngForm">
+
+          <div class="form-group">
+            <label for="customerName">Full Name *</label>
+            <input
+              id="customerName"
+              type="text"
+              name="customerName"
+              [(ngModel)]="customerName"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="mobile">Mobile Number *</label>
+            <input
+              id="mobile"
+              type="tel"
+              name="mobile"
+              [(ngModel)]="mobile"
+              placeholder="10-digit mobile number"
+              maxlength="10"
+              inputmode="numeric"
+              pattern="[6-9][0-9]{9}"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="address">Delivery Address *</label>
+            <textarea
+              id="address"
+              name="address"
+              [(ngModel)]="address"
+              placeholder="House no., street, area, city and PIN code"
+              rows="3"
+              required
+            ></textarea>
+          </div>
+
+          <div class="prescription-note" *ngIf="needsPrescription">
+            <label class="checkbox-label">
+              <input
+                type="checkbox"
+                name="prescriptionAcknowledged"
+                [(ngModel)]="prescriptionAcknowledged"
+              />
+
+              <span>
+                I understand that prescription-required medicines
+                need prescription verification before fulfilment.
+              </span>
+            </label>
+          </div>
+
+          <div class="checkout-summary">
+            <span>Amount payable</span>
+            <strong>{{ total | currency:'INR':'symbol':'1.2-2' }}</strong>
+          </div>
+
+          <button
+            type="submit"
+            class="place-order-button"
+            [disabled]="loading || cart.length === 0"
+          >
+            Place Order <span>→</span>
+          </button>
+
+          <p class="secure-note">
+            🔒 Your order will be saved with a unique order ID.
+          </p>
+
+        </form>
+      </section>
+
+    </aside>
+
+  </div>
+
+  <footer class="store-footer">
+    <p>© Medical Store Management System · Online Pharmacy</p>
+  </footer>
+
+</div>

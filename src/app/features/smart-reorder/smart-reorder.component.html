@@ -1,0 +1,147 @@
+
+<div class="reorder-page">
+  <div class="page-header">
+    <div>
+      <h1>Smart Medicine Reorder</h1>
+      <p>
+        Identify low-stock medicines and get reorder quantity
+        recommendations.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="refresh-btn"
+      (click)="loadRecommendations()"
+      [disabled]="loading">
+      {{ loading ? 'Loading...' : '↻ Refresh' }}
+    </button>
+  </div>
+
+  <div class="summary-grid">
+    <div class="summary-card">
+      <span class="summary-label">Medicines to Reorder</span>
+      <h2>{{ totalRecommendedMedicines }}</h2>
+      <span class="summary-note">Low-stock medicines</span>
+    </div>
+
+    <div class="summary-card">
+      <span class="summary-label">Recommended Units</span>
+      <h2>{{ totalRecommendedUnits }}</h2>
+      <span class="summary-note">Total quantity to order</span>
+    </div>
+
+    <div class="summary-card">
+      <span class="summary-label">Estimated Purchase Cost</span>
+      <h2>{{ totalEstimatedCost | currency:'INR':'symbol':'1.2-2' }}</h2>
+      <span class="summary-note">Based on purchase price</span>
+    </div>
+  </div>
+
+  <div class="recommendation-panel">
+    <div class="panel-header">
+      <div>
+        <h2>Reorder Recommendations</h2>
+        <p>Medicines are sorted by lowest available stock.</p>
+      </div>
+
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Search medicine or batch..."
+        [(ngModel)]="searchText"
+        aria-label="Search medicines" />
+    </div>
+
+    <div *ngIf="loading" class="message">
+      Loading medicine recommendations...
+    </div>
+
+    <div *ngIf="!loading && errorMessage" class="error-message">
+      {{ errorMessage }}
+      <button type="button" (click)="loadRecommendations()">
+        Try Again
+      </button>
+    </div>
+
+    <div
+      *ngIf="!loading && !errorMessage && recommendations.length === 0"
+      class="empty-state">
+      <div class="empty-icon">✓</div>
+      <h3>All Good!</h3>
+      <p>No active medicines currently require reorder.</p>
+    </div>
+
+    <div
+      class="table-wrapper"
+      *ngIf="!loading && !errorMessage && filteredRecommendations.length > 0">
+
+      <table>
+        <thead>
+          <tr>
+            <th>Medicine</th>
+            <th>Batch No.</th>
+            <th>Current Stock</th>
+            <th>Reorder Level</th>
+            <th>Target Stock</th>
+            <th>Suggested Qty</th>
+            <th>Estimated Cost</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr
+            *ngFor="let item of filteredRecommendations; trackBy: trackByMedicine">
+
+            <td>
+              <strong>{{ item.medicine.name }}</strong>
+              <small>{{ item.medicine.brand || 'No brand specified' }}</small>
+            </td>
+
+            <td>{{ item.medicine.batchNo }}</td>
+
+            <td>
+              <span class="stock-value">
+                {{ item.currentStock }}
+              </span>
+            </td>
+
+            <td>{{ item.reorderLevel }}</td>
+
+            <td>{{ item.targetStock }}</td>
+
+            <td>
+              <strong class="quantity">
+                {{ item.recommendedQuantity }}
+              </strong>
+            </td>
+
+            <td>
+              {{ item.estimatedCost | currency:'INR':'symbol':'1.2-2' }}
+            </td>
+
+            <td>
+              <span class="status-badge">Reorder Now</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div
+      *ngIf="!loading && !errorMessage &&
+             recommendations.length > 0 &&
+             filteredRecommendations.length === 0"
+      class="message">
+      No medicines match your search.
+    </div>
+  </div>
+
+  <p class="disclaimer">
+    Note: Suggested quantity is calculated using current stock,
+    reorder level and minimum stock level. It is a recommendation,
+    not an automatic purchase order.
+  </p>
+</div>
+

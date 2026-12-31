@@ -1,0 +1,112 @@
+.report-box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  font-size: 13px;
+}
+
+.card {
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+  border: 1px solid #e5e7eb;
+}
+
+.card .label {
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.card .value {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.soft-green {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.soft-red {
+  background: #fff1f2;
+  color: #b91c1c;
+}
+
+.soft-blue {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.table-report {
+  font-size: 12px;
+}
+
+.apply-button {
+  background-color: #153558 !important;
+  color: #fff;
+}
+
+.tooltip-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip-text {
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #111827;
+  color: #fff;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.tooltip-wrap:hover .tooltip-text {
+  opacity: 1;
+}
+
+.outline-select {
+  border: 1px solid #153558;
+  color: #153558;
+  background-color: #fff;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.outline-select:focus {
+  border-color: #153558;
+  box-shadow: 0 0 0 2px rgba(21, 53, 88, 0.15);
+}
+
+.outline-select:hover {
+  background: #f4f8fb;
+} 
+
+.outline-input {
+  border: 1px solid #153558;
+  color: #153558;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  box-shadow: none;
+  background-color: #fff;
+}
+ 
+.outline-input:focus {
+  border-color: #153558;
+  box-shadow: 0 0 0 2px rgba(21, 53, 88, 0.15);
+  outline: none;
+}
+ 
+.outline-input:hover {
+  background: #f4f8fb;
+}

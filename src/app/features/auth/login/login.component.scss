@@ -1,0 +1,122 @@
+$primary-color: #2c3e50;
+$secondary-color: #34495e;
+$background-color: #f5f6fa;
+$card-background: #ffffff;
+$input-border: #d1d5da;
+$error-color: #e74c3c;
+$border-radius: 8px;
+$transition-speed: 0.3s;
+
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+
+  background: url("/assets/images/loginbg.png") no-repeat center center;
+  background-size: cover;
+
+  position: relative;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(2px); 
+    z-index: 1;
+  }
+
+  .login-card {
+    position: relative;
+    z-index: 2;
+
+    background-color: $card-background;
+    padding: 2.5rem 3rem;
+    border-radius: $border-radius;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+
+    opacity: 0;
+    animation: fadeInUp 0.6s ease-out forwards;
+    animation-delay: 0.5s; 
+
+    transition: transform $transition-speed, box-shadow $transition-speed;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: $secondary-color;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-family: "Poppins", "Segoe UI", sans-serif;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.2rem;
+      border: 1px solid $input-border;
+      border-radius: $border-radius;
+      background-color: #ffffff;
+      font-size: 1rem;
+      transition: border-color $transition-speed, box-shadow $transition-speed;
+
+      &:focus {
+        border-color: $primary-color;
+        box-shadow: 0 0 5px rgba(44, 62, 80, 0.2);
+        outline: none;
+      }
+    }
+
+    button {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background-color: $primary-color;
+      border: none;
+      border-radius: $border-radius;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color $transition-speed,
+        transform $transition-speed;
+
+      &:hover {
+        background-color: darken($primary-color, 8%);
+        transform: translateY(-1px);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+    }
+
+    .error {
+      margin-top: 1rem;
+      color: $error-color;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

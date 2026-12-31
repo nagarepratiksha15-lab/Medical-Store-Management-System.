@@ -1,0 +1,61 @@
+<div class="print-area" *ngIf="bill">
+  <div class="invoice">
+    <div class="header">
+      <div class="store-name">Matoshree Medical Store</div>
+      <div class="small">GSTIN:</div>
+      <div class="small">Neharu Nagar, Pimpari Chinchwad</div>
+    </div>
+
+    <div class="bill-info">
+      <div>Bill: {{ bill.billNo }}</div>
+      <div>{{ bill.date | date : "dd/MM/yy HH:mm" }}</div>
+    </div>
+
+    <div class="bill-info">
+      <div><strong>Payment:</strong> {{ bill.paymentMode }}</div>
+    </div>
+
+    <hr />
+
+    <table class="items">
+      <tr>
+        <th>#</th>
+        <th>Item</th>
+        <th>Qty</th>
+        <th>Amt</th>
+      </tr>
+
+      <tr *ngFor="let i of bill.items; let idx = index">
+        <td>{{ idx + 1 }}</td>
+        <td>{{ i.name }}</td>
+        <td class="r">{{ i.qty }}</td>
+        <td class="r">{{ i.total | number : "1.2-2" }}</td>
+      </tr>
+    </table>
+
+    <hr />
+
+    <div class="totals">
+      <div>
+        <span>Subtotal</span><span>{{ bill.subtotal | number : "1.2-2" }}</span>
+      </div>
+      <div>
+        <span>GST</span><span>{{ bill.gstTotal | number : "1.2-2" }}</span>
+      </div>
+      <div class="grand">
+        <span>Total</span>
+        <span>{{ bill.grandTotal | number : "1.2-2" }}</span>
+      </div>
+    </div>
+
+    <hr />
+
+    <div class="footer">Thank you! Get well soon 🙂</div>
+  </div>
+  <div class="no-print text-center mt-2 align-items-center justify-content-center">
+    <button class="btn btn-print btn-sm" (click)="print()">Print</button>
+  </div>
+</div>
+
+
+

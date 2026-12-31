@@ -1,0 +1,382 @@
+// body {
+//   font-size: 12px;
+// }
+
+// h1 {
+//   font-size: 18px;
+// }
+// h2 {
+//   font-size: 16px;
+// }
+// h3 {
+//   font-size: 14px;
+// }
+// h4 {
+//   font-size: 13px;
+// }
+// h5 {
+//   font-size: 12px;
+// }
+// h6 {
+//   font-size: 11px;
+// }
+
+// .kpi {
+//   padding: 8px;
+//   border-radius: 8px;
+//   background: #f9fafb;
+
+//   .title {
+//     font-size: 11px;
+//     color: #6b7280;
+//     margin-bottom: 2px;
+//   }
+
+//   .value {
+//     font-size: 16px;
+//     font-weight: 600;
+//     line-height: 1.2;
+//   }
+
+//   &.small {
+//     text-align: center;
+//     font-size: 12px;
+//   }
+// }
+
+// .card {
+//   padding: 10px;
+//   border-radius: 10px;
+//   background: #fff;
+//   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+// }
+
+// .card-title {
+//   font-size: 12px;
+//   font-weight: 600;
+//   color: #374151;
+//   margin-bottom: 8px;
+// }
+
+// .btn {
+//   font-size: 12px;
+//   padding: 4px 10px;
+// }
+
+// .form-control,
+// .form-select {
+//   font-size: 12px;
+//   padding: 4px 8px;
+// }
+
+// .chart-box {
+//   height: 250px;
+//   max-height: 250px;
+// }
+
+// canvas {
+//   max-height: 250px !important;
+// }
+
+// .top-meds-card {
+//   padding: 10px;
+//   border-radius: 10px;
+//   background: #ffffff;
+//   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+// }
+
+// .top-meds-table {
+//   font-size: 11px;
+//   margin-bottom: 0;
+
+//   thead th {
+//     font-size: 10px;
+//     font-weight: 600;
+//     color: #6b7280;
+//     border-bottom: 1px solid #e5e7eb;
+//   }
+
+//   tbody tr {
+//     transition: background 0.15s ease;
+//   }
+
+//   tbody tr:hover {
+//     background: #f9fafb;
+//   }
+
+//   td {
+//     padding: 4px 6px;
+//     border-bottom: 1px dashed #e5e7eb;
+//   }
+// }
+
+// .med-name {
+//   font-weight: 500;
+//   color: #111827;
+//   max-width: 160px;
+//   white-space: nowrap;
+//   overflow: hidden;
+//   text-overflow: ellipsis;
+// }
+
+// .column-divider {
+//   position: relative;
+// }
+
+// .column-divider::after {
+//   content: "";
+//   position: absolute;
+//   top: 0;
+//   bottom: 0;
+//   left: 50%;
+//   width: 1px;
+//   background: #e5e7eb;
+// }
+
+// .alert-panel {
+//   background: #fff7ed;
+// }
+
+// .alert-item {
+//   font-size: 12px;
+//   padding: 4px 6px;
+//   border-radius: 4px;
+//   margin-bottom: 4px;
+// }
+
+// .alert-item.warn {
+//   background: #fef3c7;
+// }
+// .alert-item.danger {
+//   background: #fee2e2;
+// }
+
+// .health-row {
+//   font-size: 12px;
+//   margin-bottom: 4px;
+// }
+// .health-row.ok {
+//   color: #16a34a;
+// }
+// .health-row.warn {
+//   color: #ca8a04;
+// }
+// .health-row.danger {
+//   color: #dc2626;
+// }
+
+
+/* Body & Typography */
+body {
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  color: #1f2937;
+}
+
+h1 { font-size: 20px; }
+h2 { font-size: 18px; }
+h3 { font-size: 16px; }
+h4 { font-size: 14px; }
+h5 { font-size: 13px; }
+h6 { font-size: 12px; font-weight: 600; }
+
+/* General Card Style */
+.card {
+  padding: 14px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  }
+}
+
+/* KPI Cards */
+.kpi {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100px;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 600;
+  transition: transform 0.3s, box-shadow 0.3s;
+
+  .icon {
+    font-size: 24px;
+    margin-bottom: 6px;
+  }
+
+  .title {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    color: #4b5563; /* soft gray */
+  }
+
+  .value {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  &.small {
+    font-size: 13px;
+  }
+}
+
+/* Light Gradient KPI Cards */
+.gradient-sales {
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  color: #0d47a1;
+}
+.gradient-bills {
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+  color: #1b5e20;
+}
+.gradient-cash {
+  background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+  color: #ef6c00;
+}
+.gradient-upi {
+  background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+  color: #6a1b9a;
+}
+.gradient-card {
+  background: linear-gradient(135deg, #fbe9e7 0%, #ffccbc 100%);
+  color: #d84315;
+}
+
+/* Stock Health */
+.health-row {
+  font-size: 12px;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+.health-row.ok { color: #16a34a; }
+.health-row.warn { color: #ca8a04; }
+.health-row.danger { color: #dc2626; }
+
+/* Charts */
+.chart-box {
+  height: 260px;
+  max-height: 260px;
+}
+
+/* Top Medicines */
+.top-meds-card {
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  background: #fff;
+
+  .top-meds-icon {
+    width: 80px;
+    opacity: 0.15;
+  }
+}
+
+.top-meds-table {
+  font-size: 12px;
+  margin-bottom: 0;
+
+  thead th {
+    font-size: 11px;
+    font-weight: 600;
+    color: #6b7280;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  tbody tr:hover { background: #f9fafb; }
+  td { padding: 5px 8px; border-bottom: 1px dashed #e5e7eb; }
+}
+
+.med-name {
+  font-weight: 500;
+  color: #111827;
+  max-width: 180px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Column Divider */
+.column-divider { position: relative; }
+.column-divider::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 50%;
+  width: 1px;
+  background: #e5e7eb;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1200px) {
+  .col-md-10.d-flex {
+    flex-direction: column;
+  }
+}
+
+.parent-card {
+  padding: 19px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+
+  h6 {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .d-flex > .card.kpi {
+    min-height: 70px;
+    padding: 6px;
+    font-size: 12px;
+    border-radius: 10px;
+    color: #fff;
+  }
+}
+
+/* Gradients for Stock Health cards */
+.gradient-ok {
+  background: linear-gradient(135deg, #a7f3d0 0%, #17d7a1 100%);
+}
+.gradient-warn {
+  background: linear-gradient(135deg, #fef3c7 0%, #f27a1f 100%);
+  color: #000;
+}
+.gradient-danger {
+  background: linear-gradient(135deg, #fecaca 0%, #e73939 100%);
+}
+
+
+
+.masters-card {
+  padding: 20px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  border-radius: 14px;
+}
+
+.masters-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.masters-icon {
+  font-size: 35px;
+}
+
+.masters-card p {
+  font-size: 13px;
+}
+
+

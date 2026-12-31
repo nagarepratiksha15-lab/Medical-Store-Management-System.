@@ -1,0 +1,149 @@
+.med-table td:first-child,
+.med-table th:first-child {
+  width: 60px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.med-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.med-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 2px 0 0;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.search-box {
+  width: 220px;
+}
+
+.med-card {
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  overflow: hidden;
+}
+
+.form-header {
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.med-table thead th {
+  background: #f9fafb;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.med-table tbody td {
+  font-size: 13px;
+  color: #374151;
+  vertical-align: middle;
+}
+
+.status {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status.expired {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.status.low {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status.ok {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.btn-light {
+  background: #fff;
+}
+
+.btn-light:hover {
+  background: #f9fafb;
+}
+
+.card {
+  transition: all 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-1px);
+}
+
+.action-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-btn i {
+  font-size: 14px;
+}
+
+.action-icon-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-icon-btn i {
+  font-size: 15px;
+}
+
+.status.near {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.status.reorder {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.add-medicine-btn{
+  color: #ffffff;
+  background: #153558 !important;
+}
+

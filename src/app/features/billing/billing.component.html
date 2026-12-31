@@ -1,0 +1,24 @@
+<h3>👤 Customer Details</h3>
+
+<input
+  type="text"
+  placeholder="Scan barcode..."
+  (keyup.enter)="onBarcodeScan(barcodeInput.value)"
+  #barcodeInput
+/>
+
+<button (click)="printInvoice()" [disabled]="!billItems.length">
+  🖨 Print GST Invoice
+</button>
+
+<div style="display:none">
+  <ng-container *ngTemplateOutlet="invoiceTpl"></ng-container>
+</div>
+
+<ng-template #invoiceTpl>
+</ng-template>
+
+<!-- <app-barcode-scanner 
+(scanned)="onCameraScan($event)">
+</app-barcode-scanner> -->
+

@@ -1,0 +1,215 @@
+<div class="container-fluid bg-medical min-vh-100 p-3">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h6 class="fw-semibold text-muted mb-0">Patient Billing & IPD Ledger</h6>
+    <span class="badge date-badge bg-white shadow-sm px-3 py-2 border">
+      <i class="bi bi-calendar-check me-2"></i>{{ today | date: "fullDate" }}
+    </span>
+  </div>
+
+  <div class="card shadow-sm border-0 mb-4 action-card">
+    <div class="card-body p-3">
+      <div class="row g-2 align-items-end">
+        <div class="col-md-3">
+          <label class="label-caps">Assign to Patient</label>
+          <select
+            class="form-select select-sm-modern"
+            [(ngModel)]="ngModelPatient"
+            (change)="onPatientChange($event)"
+          >
+            <option [ngValue]="null">Select Patient...</option>
+            <option *ngFor="let p of patients" [value]="p.id">
+              {{ p.name }} (Bed {{ p.bedNo }})
+            </option>
+          </select>
+        </div>
+
+        <ng-container *ngIf="form.patientId">
+          <div class="col-md-4">
+            <label class="label-caps">Medicine Selection</label>
+            <select
+              class="form-select select-sm-modern"
+              [(ngModel)]="form.medicineId"
+            >
+              <option [ngValue]="null">Select Medicine...</option>
+              <option *ngFor="let m of medicines" [ngValue]="m.id">
+                {{ m.name }} | Stock: {{ m.stock }}
+              </option>
+            </select>
+          </div>
+          <div class="col-md-1">
+            <label class="label-caps">Qty</label>
+            <input
+              type="number"
+              class="form-control select-sm-modern text-center"
+              [(ngModel)]="form.qty"
+              min="1"
+            />
+          </div>
+          <div class="col-md-2">
+            <button
+              class="btn btn-primary-modern w-100 shadow-sm"
+              (click)="issue()"
+            >
+              <i class="bi bi-plus-lg me-1"></i> Issue Item
+            </button>
+          </div>
+          <div class="col-md-2">
+            <button
+              class="btn btn-outline-danger btn-reset w-100"
+              (click)="resetForm()"
+            >
+              Reset Form
+            </button>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm border-0 table-container">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr class="table-header-row">
+            <th class="ps-4">Patient Information</th>
+            <th>Admission Date</th>
+            <th class="text-center">Status</th>
+            <th class="text-end">Net Payable</th>
+            <th class="text-center">Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngFor="let p of patients">
+            <tr
+              class="patient-row"
+              [class.active-row]="expandedPatientId === p.id"
+              (click)="togglePatient(p.id!)"
+            >
+              <td class="ps-4">
+                <div class="d-flex align-items-center">
+                  <div class="avatar-circle me-3">{{ p.name.charAt(0) }}</div>
+                  <div>
+                    <div class="fw-bold text-dark">{{ p.name }}</div>
+                    <div class="text-muted extra-small text-uppercase">
+                      Ward: {{ p.ward }} | Bed: {{ p.bedNo }}
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td class="small text-secondary">
+                {{ p.admitDate | date: "dd-MMM-yy" }}
+              </td>
+              <td class="text-center">
+                <span class="badge-status">{{ p.status }}</span>
+              </td>
+              <td class="text-end fw-bold net-payble pe-4">
+                {{ getNetPayable(p.id!) | currency: "INR" }}
+              </td>
+              <td class="text-center">
+                <div
+                  class="chevron-box"
+                  [class.rotated]="expandedPatientId === p.id"
+                >
+                  <i class="bi bi-chevron-right"></i>
+                </div>
+              </td>
+            </tr>
+
+            <tr *ngIf="expandedPatientId === p.id">
+              <td colspan="5" class="p-0 border-0">
+                <div class="expanded-wrapper p-4 bg-white shadow-inner">
+                  <div class="row g-2">
+                    <div class="col-md-12 border-end">
+                      <div
+                        class="d-flex justify-content-between align-items-center mb-2"
+                      >
+                        <h6 class="mb-0 fw-bold accordian-head-text">
+                          <i class="bi bi-receipt me-2"></i>Medication History
+                        </h6>
+                        <button
+                          class="btn btn-link btn-sm text-decoration-none text-muted"
+                        >
+                          <i class="bi bi-printer me-1 btn-print"></i>
+                        </button>
+                      </div>
+                      <table class="table table-sm ledger-table-v2 mb-0">
+                        <thead>
+                          <tr>
+                            <th class="col-date">Date/Time</th>
+                            <th>Medicine Description</th>
+                            <th class="text-center col-qty">Qty</th>
+                            <th class="text-end col-total">Total</th>
+                            <th class="text-center col-action">Action</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr
+                            *ngFor="let l of currentPatientLedger"
+                            [class.row-returned]="l.status === 'RETURNED'"
+                          >
+                            <td class="col-date">
+                              <span class="text-datetime">{{
+                                l.date | date: "dd/MM/yy"
+                              }}</span>
+                              <span class="text-time d-block">{{
+                                l.date | date: "hh:mm a"
+                              }}</span>
+                            </td>
+
+                            <td>
+                              <div class="med-name">{{ l.medicineName }}</div>
+                              <div class="med-batch">
+                                Batch: <span>{{ l.batchNo }}</span>
+                              </div>
+                            </td>
+
+                            <td class="text-center fw-600 col-qty text-dark">
+                              {{ l.qty }}
+                            </td>
+
+                            <td
+                              class="text-end fw-700 col-total text-primary-emphasis"
+                            >
+                              {{ l.total | currency: "INR" }}
+                            </td>
+
+                            <td class="text-center col-action">
+                              <button
+                                *ngIf="l.status === 'ISSUED'"
+                                class="btn-return-v2"
+                                (click)="
+                                  $event.stopPropagation(); returnItem(l.id!)
+                                "
+                              >
+                                <i class="bi bi-arrow-return-left me-1"></i
+                                >Return
+                              </button>
+
+                              <span
+                                *ngIf="l.status === 'RETURNED'"
+                                class="status-pill returned"
+                              >
+                                <i class="bi bi-check2-all me-1"></i>Returned
+                              </span>
+                            </td>
+                          </tr>
+
+                          <tr *ngIf="currentPatientLedger.length === 0">
+                            <td colspan="5" class="empty-ledger-state">
+                              <i class="bi bi-inbox me-2"></i>No transactions
+                              recorded for this patient.
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

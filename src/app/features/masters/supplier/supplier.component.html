@@ -1,0 +1,120 @@
+
+<div class="supplier-container">
+  <div class="page-header">
+    <div>
+      <h2>Suppliers Management</h2>
+      <p>Manage supplier details and contact information.</p>
+    </div>
+    <span class="total-badge">Total: {{ suppliers.length }}</span>
+  </div>
+
+  <div class="supplier-form">
+    <h3>{{ editingId !== null ? 'Edit Supplier' : 'Add New Supplier' }}</h3>
+
+    <form (ngSubmit)="saveSupplier()">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Supplier Name *</label>
+          <input
+            type="text"
+            name="supplierName"
+            [(ngModel)]="supplierName"
+            placeholder="Enter supplier name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Contact Number</label>
+          <input
+            type="tel"
+            name="contact"
+            [(ngModel)]="contact"
+            placeholder="Enter contact number"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="email"
+            placeholder="Enter email address"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Address</label>
+          <textarea
+            name="address"
+            [(ngModel)]="address"
+            placeholder="Enter supplier address"
+            rows="2"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">
+          {{ editingId !== null ? 'Update Supplier' : 'Add Supplier' }}
+        </button>
+        <button type="button" class="btn-secondary" (click)="resetForm()">
+          Clear
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="supplier-table-card">
+    <h3>Supplier List</h3>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Sr. No.</th>
+            <th>Supplier Name</th>
+            <th>Contact</th>
+            <th>Email</th>
+            <th>Address</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let supplier of suppliers; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td class="supplier-name">{{ supplier.name }}</td>
+            <td>{{ supplier.contact || '-' }}</td>
+            <td>{{ supplier.email || '-' }}</td>
+            <td>{{ supplier.address || '-' }}</td>
+            <td class="actions">
+              <button
+                type="button"
+                class="btn-edit"
+                (click)="editSupplier(supplier)"
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                class="btn-delete"
+                (click)="deleteSupplier(supplier.id)"
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="suppliers.length === 0">
+            <td colspan="6" class="empty-message">
+              No suppliers added yet.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+

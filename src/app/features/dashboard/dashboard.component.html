@@ -1,0 +1,244 @@
+<!-- <div class="row g-3 mb-3">
+  <div class="col-md-3">
+    <div class="card kpi">
+      <div class="title">Today Sales</div>
+      <div class="value">₹{{ todaySummary?.totalAmount }}</div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card kpi">
+      <div class="title">Bills</div>
+      <div class="value">{{ todaySummary?.billCount }}</div>
+    </div>
+  </div>
+
+  <div class="col-md-2">
+    <div class="card kpi small">
+      <div>Cash</div>
+      <b>₹{{ todaySummary?.paymentSplit.CASH }}</b>
+    </div>
+  </div>
+
+  <div class="col-md-2">
+    <div class="card kpi small">
+      <div>UPI</div>
+      <b>₹{{ todaySummary?.paymentSplit.UPI }}</b>
+    </div>
+  </div>
+
+  <div class="col-md-2">
+    <div class="card kpi small">
+      <div>Card</div>
+      <b>₹{{ todaySummary?.paymentSplit.CARD }}</b>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+
+  <div class="col-md-2">
+    <div class="card text-center">
+      <h6>Stock Health</h6>
+      <div class="health-row ok">OK: {{ stockHealth?.ok }}</div>
+      <div class="health-row warn">Low: {{ stockHealth?.low }}</div>
+      <div class="health-row danger">Zero: {{ stockHealth?.zero }}</div>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-md-7">
+      <div class="card">
+        <h6>Hourly Sales</h6>
+        <div class="chart-box">
+          <canvas id="hourlyChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-5">
+      <div class="card">
+        <h6>Payment Mode</h6>
+        <div class="chart-box">
+          <canvas id="paymentChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card top-meds-card">
+    <div class="row column-divider">
+      <div class="col-md-6">
+        <h6 class="card-title">Top Medicines Today</h6>
+        <div class="table-responsive">
+          <table class="table table-sm top-meds-table">
+            <thead>
+              <tr>
+                <th>Medicine</th>
+                <th class="text-end">Qty</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let m of topMedicines">
+                <td class="med-name">{{ m.name }}</td>
+                <td class="text-end fw-semibold">{{ m.qty }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+ 
+      <div class="col-md-6"> 
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<!-- KPI Cards Row -->
+<div class="row g-3 mb-3">
+  <div class="col-md-3">
+    <div class="card kpi gradient-sales text-center">
+      <div class="icon">💰</div>
+      <div class="title">Today Sales</div>
+      <div class="value">₹{{ todaySummary?.totalAmount || 0 }}</div>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card kpi gradient-bills text-center">
+      <div class="icon">🧾</div>
+      <div class="title">Bills</div>
+      <div class="value">{{ todaySummary?.billCount || 0 }}</div>
+    </div>
+  </div>
+
+  <div class="col-md-2">
+    <div class="card kpi gradient-cash text-center">
+      <div class="icon">💵</div>
+      <div class="title">Cash</div>
+      <div class="value">₹{{ todaySummary?.paymentSplit.CASH || 0 }}</div>
+    </div>
+  </div>
+
+  <div class="col-md-2">
+    <div class="card kpi gradient-upi text-center">
+      <div class="icon">📱</div>
+      <div class="title">UPI</div>
+      <div class="value">₹{{ todaySummary?.paymentSplit.UPI || 0 }}</div>
+    </div>
+  </div>
+
+  <div class="col-md-2">
+    <div class="card kpi gradient-card text-center">
+      <div class="icon">💳</div>
+      <div class="title">Card</div>
+      <div class="value">₹{{ todaySummary?.paymentSplit.CARD || 0 }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <!-- Stock Health -->
+  <div class="col-md-3">
+    <div class="card parent-card text-center">
+      <h6>Stock Health</h6>
+      <div class="d-flex flex-column gap-3 mt-2">
+        <!-- OK Card -->
+        <div class="card kpi small gradient-ok">
+          <div class="title">OK</div>
+          <div class="value">{{ stockHealth?.ok || 0 }}</div>
+        </div>
+
+        <!-- Low Card -->
+        <div class="card kpi small gradient-warn">
+          <div class="title">Low</div>
+          <div class="value">{{ stockHealth?.low || 0 }}</div>
+        </div>
+
+        <!-- Zero Card -->
+        <div class="card kpi small gradient-danger">
+          <div class="title">Zero</div>
+          <div class="value">{{ stockHealth?.zero || 0 }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts in a single row -->
+  <div class="col-md-9 d-flex gap-3">
+    <div class="card flex-fill">
+      <h6>Hourly Sales</h6>
+      <div class="chart-box">
+        <canvas id="hourlyChart"></canvas>
+      </div>
+    </div>
+
+    <div class="card flex-fill">
+      <h6>Payment Mode</h6>
+      <div class="chart-box">
+        <canvas id="paymentChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Medicines -->
+  <div class="col-12">
+    <div class="card top-meds-card">
+      <div class="row column-divider">
+        <div class="col-md-6">
+          <h6 class="card-title">Top Medicines Today</h6>
+          <div class="table-responsive">
+            <table class="table table-sm top-meds-table">
+              <thead>
+                <tr>
+                  <th>Medicine</th>
+                  <th class="text-end">Qty</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let m of topMedicines">
+                  <td class="med-name">{{ m.name }}</td>
+                  <td class="text-end fw-semibold">{{ m.qty }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div
+          class="col-md-6 text-center d-flex align-items-center justify-content-center"
+        >
+          <img
+            src="assets/medicine-icon.png"
+            alt="Top Medicine"
+            class="top-meds-icon"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Masters Card -->
+<div class="row g-3 mt-2">
+  <div class="col-md-3">
+    <div class="card parent-card masters-card"
+         routerLink="/app/masters"
+         role="button">
+
+      <div class="masters-icon">⚙️</div>
+
+      <h6 class="mt-2">Masters</h6>
+
+      <p class="text-muted mb-3">
+        Manage Categories, Companies, Suppliers and Units
+      </p>
+
+      <button class="btn btn-primary btn-sm">
+        Manage Masters →
+      </button>
+
+    </div>
+  </div>
+</div>
+
